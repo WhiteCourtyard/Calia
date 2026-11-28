@@ -42,13 +42,14 @@
       align-items: center;
       background-color: var(--bg-cream);
       background-image: 
+    var(--bg-photo),
         radial-gradient(circle at 20% 30%, rgba(212, 163, 115, 0.08) 0%, transparent 25%),
         radial-gradient(circle at 80% 70%, rgba(183, 183, 138, 0.08) 0%, transparent 30%),
         radial-gradient(#dfd6c7 0.75px, transparent 0.75px);
-      background-size: 100% 100%, 100% 100%, 18px 18px;
-      background-position: center, 0 0, 0 0, center, center;
-      background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
-      background-attachment: fixed, scroll, scroll, scroll, scroll;
+	  background-size: cover, 100% 100%, 100% 100%, 18px 18px;
+	  background-position: center, center, center, 0 0;
+	  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+	  background-attachment: fixed, fixed, fixed, scroll;
       font-family: "Songti TC", "Noto Serif CJK TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", Georgia, serif;
       color: var(--ink-dark);
       padding: 40px 16px 80px;
@@ -95,7 +96,7 @@
 
     /* ===== 卡片 ===== */
     .postcard {
-	  opacity: 0.82;
+	  opacity: 0.98;
       position: relative; background: var(--paper-white); width: 100%;
       padding: 44px 32px 36px; border-radius: 24px; border: 1px solid #ebe2d5;
       box-shadow:
@@ -550,7 +551,7 @@
        背景圖：URL 優先，失敗退回 base64
        ============================================================ */
     (function setupBackground() {
-      const BG_URL = "https://cdn.jsdelivr.net/gh/WhiteCourtyard/BlissGinkgo@main/Pic/home/bg-18.webp";
+      const BG_URL = "https://raw.githubusercontent.com/WhiteCourtyard/BlissGinkgo/main/Pic/home/bg-18.webp";
       const BG_FALLBACK = "";
 
       const root = document.documentElement;
