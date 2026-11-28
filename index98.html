@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>初識之始 · Our Story</title>
+  <title>Stories Begin · 2025 </title>
 
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fffdf8'/%3E%3Cpath d='M50 12 C32 22, 20 40, 24 58 C28 68, 36 73, 50 73 C64 73, 72 68, 76 58 C80 40, 68 22, 50 12 Z' fill='%23e9c46a'/%3E%3Cpath d='M50 73 L50 90' stroke='%23b5835a' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
@@ -639,7 +639,7 @@ const DUST_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         note: "親愛的 Calia：<br><br>謝謝你在 1998 年 8 月 31 日來到這個世界。願你往後的每一年，都像銀杏葉一樣，即使季節更替，也帶著溫暖的金色。",
         noteSign: "—— 一直祝福你的我",
         preset: "total MM dd | yyyy MM dd",
-        milestoneMode: "anniversary"
+        milestoneMode: "yearly"
       },
       {
         id: 2,
@@ -652,7 +652,8 @@ const DUST_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         quoteSign: "—— 銀杏葉落，思念不落",
         note: "很高興在 2025 年 7 月 15 日的早晨遇見你。<br><br>時間一直在往前走，但每當打開這個頁面，都會想起最初心動的那一刻。謝謝你出現在我的生命裡，願我們還有無數個春夏秋冬。",
         noteSign: "—— 永遠珍惜你的我",
-        preset: "total dd | yyyy MM dd hh mm ss"
+        preset: "total dd | yyyy MM dd hh mm ss",
+        milestoneMode: "100day"
       },
       {
         id: 3,
@@ -666,7 +667,7 @@ const DUST_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         note: "2025 年 8 月 22 日，我們一起吃了一頓飯。<br><br>謝謝你願意把時間分給我，給了認識你的機會。<br>願我們還有無數頓這樣的飯。",
         noteSign: "—— 想再一起吃頓飯的我",
         preset: "total dd | dd hh mm ss",
-        milestoneMode: "hundred"
+        milestoneMode: "100day"
       },
       {
         id: 4,
@@ -679,7 +680,8 @@ const DUST_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         quoteSign: "—— 寫給 2027 的第一個心願",
         note: "2027 年 1 月 1 日，時間在這裡寫下新的起點。<br><br>新的一年沒有太宏大的願望，只希望在香港的煙火與日常裡，我們還能有見面的機會。把這張小紙條留給未來，期待下一次與你重逢。",
         noteSign: "—— 期待再見面的我",
-        preset: "total dd | dd hh mm ss"
+        preset: "total dd | dd hh mm ss",
+        milestoneMode: "yearly"
       }
     ];
 
@@ -1089,8 +1091,8 @@ const DUST_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 
       let mode = state.milestoneMode || "nearest";
       let showAnniv;
-      if (mode === "hundred") showAnniv = false;
-      else if (mode === "anniversary") showAnniv = true;
+      if (mode === "100day") showAnniv = false;
+      else if (mode === "yearly") showAnniv = true;
       else showAnniv = daysToAnniv <= daysToHundred;
 
       if (showAnniv) {
