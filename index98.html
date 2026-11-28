@@ -56,24 +56,33 @@
       overflow-x: hidden;
     }
 
-    /* ===== 背景飄落層：風信子花瓣 + 淡金光點 ===== */
+    /* ===== 背景上升光塵：不是葉子，與銀杏無關 ===== */
     .petal-field {
       position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
     }
-    .falling {
-      position: absolute; top: -10%; opacity: 0;
-      animation: fallDrift linear infinite;
+
+    .rising {
+      position: absolute;
+      top: 105vh;
+      opacity: 0;
+      animation: riseDrift linear infinite;
       will-change: transform, opacity;
     }
-    .falling svg { width: 100%; height: 100%; display: block; }
+    .rising svg { width: 100%; height: 100%; display: block; }
 
-    @keyframes fallDrift {
-      0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
-      15%  { opacity: 0.55; }
-      85%  { opacity: 0.4; }
-      100% { transform: translateY(108vh) translateX(40px) rotate(300deg); opacity: 0; }
+    @keyframes riseDrift {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% { opacity: 0.32; }
+      50% { transform: translateY(-55vh) translateX(14px) rotate(90deg) scale(1); }
+      85% { opacity: 0.24; }
+      100% {
+        transform: translateY(-118vh) translateX(-18px) rotate(200deg) scale(1.05);
+        opacity: 0;
+      }
     }
-
 
     /* ===== 卡片容器 ===== */
     .cards-wrap {
@@ -86,6 +95,7 @@
 
     /* ===== 卡片 ===== */
     .postcard {
+	  opacity: 0.82;
       position: relative; background: var(--paper-white); width: 100%;
       padding: 44px 32px 36px; border-radius: 24px; border: 1px solid #ebe2d5;
       box-shadow:
@@ -465,22 +475,23 @@
     }
     .nav-jump-input { -moz-appearance: textfield; appearance: textfield; }
 
-    .nav-jump-btn {
-      height: 30px;
-      padding: 0 10px;
-      border: 1px solid #e6d8c7;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f5ede1, #ebe9f7);
-      color: var(--ink-dark);
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .nav-jump-btn:hover {
-      background: linear-gradient(135deg, #efe5d6, #e2ddf2);
-      transform: translateY(-1px);
-    }
+	.nav-jump-btn {
+	  height: 30px;
+	  padding: 0 10px;
+	  border: 1px solid #e6d8c7;
+	  border-radius: 10px;
+	  background: linear-gradient(135deg, #f5ede1, #efe5d6);
+	  color: var(--ink-dark);
+	  font-family: inherit;
+	  font-size: 0.85rem;
+	  cursor: pointer;
+	  transition: background 0.2s ease, transform 0.2s ease;
+	}
+
+	.nav-jump-btn:hover {
+	  background: linear-gradient(135deg, #efe5d6, #e8dac9);
+	  transform: translateY(-1px);
+	}
 
     @media (max-width: 360px) {
       .card-nav { gap: 6px; padding: 6px 8px; }
@@ -494,7 +505,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .falling, .milestone .leaf-emoji { animation: none !important; }
+      .rising, .milestone .leaf-emoji { animation: none !important; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -555,32 +566,33 @@
     })();
 
     /* ============================================================
-       背景飄落：花瓣 
+       背景上升光塵：不是葉子，與銀杏無關
        ============================================================ */
-(function setupFalling() {
-  const field = document.getElementById("petal-field");
-  if (!field) return;
+    (function setupRising() {
+      const field = document.getElementById("petal-field");
+      if (!field) return;
 
-  const PETAL_SVG = `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 4 C28 10, 33 18, 30 27 C28 33, 24 36, 20 36 C16 36, 12 33, 10 27 C7 18, 12 10, 20 4 Z" fill="rgba(233,196,106,0.5)"/>
-    <path d="M20 10 C24 14, 26 20, 24 26" stroke="rgba(255,248,230,0.55)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-  </svg>`;
+const DUST_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="12" cy="12" r="9" fill="rgba(233,196,106,0.18)"/>
+  <circle cx="12" cy="12" r="5.5" fill="rgba(233,196,106,0.45)"/>
+  <circle cx="12" cy="12" r="2.4" fill="rgba(255,252,240,0.95)"/>
+</svg>`;
 
-  const makePetal = () => {
-    const el = document.createElement("div");
-    el.className = "falling petal";
-    const size = 10 + Math.random() * 16;
-    el.style.width = size + "px";
-    el.style.height = size + "px";
-    el.style.left = (3 + Math.random() * 94) + "%";
-    el.style.animationDuration = (18 + Math.random() * 16) + "s";
-    el.style.animationDelay = (-Math.random() * 30) + "s";
-    el.innerHTML = PETAL_SVG;
-    field.appendChild(el);
-  };
+      const makeRising = () => {
+        const el = document.createElement("div");
+        el.className = "rising";
+        const size = 60 + Math.random() * 40;
+        el.style.width = size + "px";
+        el.style.height = size + "px";
+        el.style.left = (4 + Math.random() * 92) + "%";
+        el.style.animationDuration = (28 + Math.random() * 18) + "s";
+        el.style.animationDelay = (-Math.random() * 45) + "s";
+        el.innerHTML = DUST_SVG;
+        field.appendChild(el);
+      };
 
-  for (let i = 0; i < 109; i++) makePetal();  //>
-})();
+      for (let i = 0; i < 20; i++) makeRising();
+    })();
 
     /* ============================================================
        全域預設
@@ -594,7 +606,7 @@
       "total MM": "N 個月（不足一個月不計）",
       "total yyyy": "N 年（不足一年不計；未滿一年顯示 N 個月）",
       "total yyyy dd": "N 年 M 天（M = 整年後剩餘天，月折算成天）",
-      "auto": "自動：<60天→天、<730天→月、否則→年", //>
+      "auto": "自動：<60天→天、<730天→月、否則→年",
       "milestone": "里程碑（週年 / 百天，依 milestoneMode）",
       "total dd | dd hh mm ss": "主行 N 天；副行 dd 天 hh:mm:ss",
       "total dd | yyyy MM dd hh mm ss": "主行 N 天；副行 yyyy 年 MM 個月 dd 天 hh:mm:ss",
@@ -649,24 +661,24 @@
         subtitle: "A meal to remember",
         dateLabel: "2025 年 8 月 22 日 · 18:00 - 香港",
         stampIcon: "🍚",
-        quote: "「那天的飯菜很普通，<br>但因為有你，<br>成了值得記住的一餐。」",
+        quote: "「重要的從來不是吃了什麼，<br>而是陪在餐桌旁的人。<br>謝謝你的赴約。」",
         quoteSign: "—— 餐桌上的小確幸",
-        note: "2025 年 8 月 22 日，我們一起吃了一頓飯。<br><br>沒有特別的菜色，卻有說不完的話。謝謝你願意把時間分給我，願我們還有無數頓這樣的飯。",
+        note: "2025 年 8 月 22 日，我們一起吃了一頓飯。<br><br>謝謝你願意把時間分給我，給了認識你的機會。<br>願我們還有無數頓這樣的飯。",
         noteSign: "—— 想再一起吃頓飯的我",
         preset: "total dd | dd hh mm ss",
         milestoneMode: "hundred"
       },
       {
         id: 4,
-        start: "2027-08-22T00:00:00+08:00",
-        title: "下次吃飯",
-        subtitle: "A meal to remember",
-        dateLabel: "2027 年 8 月 22 日 - 香港",
-        stampIcon: "🍽️",
-        quote: "「那天的飯菜很普通，<br>但因為有你，成了值得記住的一餐。」",
-        quoteSign: "—— 餐桌上的小確幸",
-        note: "2027 年 8 月 22 日，我們約好要再一起吃一頓飯。<br><br>沒有特別的菜色，卻有說不完的話。謝謝你願意把時間分給我，願我們還有無數頓這樣的飯。",
-        noteSign: "—— 想再一起吃頓飯的我",
+        start: "2027-01-01T00:00:00+08:00",
+        title: "新的一年",
+        subtitle: "Where new stories begin",
+        dateLabel: "2027 年 1 月 1 日 - 香港",
+        stampIcon: "🎇",
+        quote: "「歲月翻過新的一頁，<br>而我最期待的風景，<br>是能夠再看見你。」",
+        quoteSign: "—— 寫給 2027 的第一個心願",
+        note: "2027 年 1 月 1 日，時間在這裡寫下新的起點。<br><br>新的一年沒有太宏大的願望，只希望在香港的煙火與日常裡，我們還能有見面的機會。把這張小紙條留給未來，期待下一次與你重逢。",
+        noteSign: "—— 期待再見面的我",
         preset: "total dd | dd hh mm ss"
       }
     ];
@@ -1107,8 +1119,8 @@
     let lastFocused = null;
 
     function openModal(cardData) {
-      letterBody.innerHTML = `<p>${cardData.note}</p><p style="margin-top:12px;font-size:0.88rem;color:var(--ink-muted);font-style:italic;">🍂 就像銀杏葉，即使飄落，也帶著溫暖的金色。</p>`;
-      letterSign.textContent = cardData.noteSign;
+      letterBody.innerHTML = `<p>${cardData.note}</p><p style="margin-top:12px;font-size:0.88rem;color:var(--ink-muted);font-style:italic;">~~~~</p>`;
+      letterSign.innerHTML = cardData.noteSign;
       modal.classList.add("active");
       document.body.style.overflow = "hidden";
       lastFocused = document.activeElement;
