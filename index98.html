@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初識之始 · Our Ginkgo Story</title>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fffdf8'/%3E%3Cpath d='M50 12 C32 22, 20 40, 24 58 C28 68, 36 73, 50 73 C64 73, 72 68, 76 58 C80 40, 68 22, 50 12 Z' fill='%23e9c46a'/%3E%3Cpath d='M50 73 L50 90' stroke='%23b5835a' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg-cream: #f9f3e9;
+      --paper-white: #fffdf8;
+      --ink-dark: #4d3e2e;
+      --ink-muted: #8b7a66;
+      --accent-ginkgo: #d4a373;
+      --accent-deep: #b5835a;
+      --gold-line: #e3cdb1;
+      --leaf-gold: #e9c46a;
+      --leaf-green: #b7b78a;
+      --future-lilac: #b9a7d6;
+      --future-lilac-soft: #f1ecf8;
+      --future-lilac-deep: #8a76ad;
+      --future-lilac-line: #ddd0ee;
+
+      --hyacinth-main: #7974b8;
+      --hyacinth-soft: #ebe9f7;
+      --hyacinth-border: #dcd8ed;
+      --hyacinth-petal: rgba(121, 116, 184, 0.28);
+
+      --bg-photo: none;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--bg-cream);
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(212, 163, 115, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(183, 183, 138, 0.08) 0%, transparent 30%),
+        radial-gradient(#dfd6c7 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      background-position: center, 0 0, 0 0, center, center;
+      background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
+      background-attachment: fixed, scroll, scroll, scroll, scroll;
+      font-family: "Songti TC", "Noto Serif CJK TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", Georgia, serif;
+      color: var(--ink-dark);
+      padding: 40px 16px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===== 背景飄落層：風信子花瓣 + 淡金光點 ===== */
+    .petal-field {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .falling {
+      position: absolute; top: -10%; opacity: 0;
+      animation: fallDrift linear infinite;
+      will-change: transform, opacity;
+    }
+    .falling svg { width: 100%; height: 100%; display: block; }
+
+    @keyframes fallDrift {
+      0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
+      15%  { opacity: 0.55; }
+      85%  { opacity: 0.4; }
+      100% { transform: translateY(108vh) translateX(40px) rotate(300deg); opacity: 0; }
+    }
+
+
+    /* ===== 卡片容器 ===== */
+    .cards-wrap {
+      display: grid; gap: 40px; width: 100%; max-width: 460px;
+      position: relative; z-index: 1;
+    }
+    @media (min-width: 640px)  { .cards-wrap { max-width: 960px;  grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .cards-wrap { max-width: 1400px; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1440px) { .cards-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    /* ===== 卡片 ===== */
+    .postcard {
+      position: relative; background: var(--paper-white); width: 100%;
+      padding: 44px 32px 36px; border-radius: 24px; border: 1px solid #ebe2d5;
+      box-shadow:
+        0 18px 45px rgba(74,64,54,0.08),
+        0 2px 8px rgba(74,64,54,0.04),
+        inset 0 0 60px rgba(233,196,106,0.08);
+      text-align: center; overflow: hidden; scroll-margin-top: 24px;
+      container-type: inline-size;
+      transition: box-shadow 0.4s ease, outline-color 0.4s ease, border-color 0.4s ease;
+      outline: 2px solid transparent; outline-offset: 4px;
+    }
+    .postcard.flash {
+      outline-color: var(--accent-ginkgo);
+      box-shadow: 0 0 0 6px rgba(212,163,115,0.18), 0 18px 45px rgba(74,64,54,0.10);
+    }
+    .postcard::before {
+      content: ""; position: absolute; inset: 12px;
+      border: 1.5px dashed var(--gold-line); border-radius: 18px;
+      pointer-events: none; opacity: 0.8;
+    }
+
+    /* ===== 未來卡片：淡紫點綴 ===== */
+    .postcard.is-future {
+      border-color: #e2d8f0;
+      box-shadow:
+        0 18px 45px rgba(138,118,173,0.10),
+        0 2px 8px rgba(138,118,173,0.05),
+        inset 0 0 60px rgba(185,167,214,0.10);
+    }
+    .postcard.is-future::before { border-color: var(--future-lilac-line); }
+    .postcard.is-future .card-index {
+      color: var(--future-lilac-deep);
+      background: var(--future-lilac-soft);
+      border-color: #e2d8f0;
+    }
+    .postcard.is-future .countdown::before {
+      background: linear-gradient(90deg, var(--future-lilac), var(--hyacinth-main), var(--leaf-green), var(--future-lilac));
+    }
+    .postcard.is-future .countdown-primary { color: var(--future-lilac-deep); }
+    .postcard.is-future .milestone strong { color: var(--future-lilac-deep); }
+
+    .future-badge {
+      display: none;
+      position: absolute;
+      top: clamp(12px, 3.5cqw, 18px);
+      left: clamp(76px, 20cqw, 96px);
+      right: auto;
+      font-size: clamp(0.6rem, 1.8cqw, 0.7rem);
+      letter-spacing: 0.1em;
+      color: var(--future-lilac-deep);
+      background: var(--future-lilac-soft);
+      border: 1px solid #e2d8f0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      opacity: 0.9;
+      z-index: 2;
+    }
+    .postcard.is-future .future-badge { display: inline-block; }
+
+    /* ===== 標題區 ===== */
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .title-block h1,
+    .title-block .handwriting-top {
+      display: block;
+      margin-left: 0;
+      margin-right: 0;
+      margin-bottom: 0;
+    }
+    .title-block .handwriting-top { width: fit-content; }
+    .title-block h1 { width: fit-content; }
+
+    .card-index {
+      position: absolute;
+      top: clamp(12px, 3.5cqw, 18px); left: clamp(14px, 4cqw, 20px);
+      font-size: clamp(0.62rem, 1.8cqw, 0.72rem);
+      letter-spacing: 0.12em; color: var(--accent-deep);
+      background: #faf3e9; border: 1px solid #eee0cc; border-radius: 999px;
+      padding: 3px 10px; opacity: 0.85; z-index: 2;
+    }
+
+    /* ===== 統一角花：四分之一細線陽光 ===== */
+    .corner-mark {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .corner-mark svg { width: 100%; height: 100%; display: block; }
+
+    .corner-mark.sun {
+      width: clamp(52px, 18cqw, 86px);
+      height: clamp(52px, 18cqw, 86px);
+      color: var(--leaf-gold);
+    }
+    .corner-mark.sun svg { stroke: currentColor; }
+
+    .corner-mark.sun.tl { top: -6px; left: -6px; opacity: 0.24; }
+    .corner-mark.sun.br {
+      bottom: -6px; right: -6px;
+      transform: rotate(180deg);
+      opacity: 0.17;
+    }
+
+    .postcard.is-future .corner-mark.sun { color: var(--future-lilac); }
+
+    /* 另外兩角的極淡小圓點 */
+    .corner-dot {
+      position: absolute;
+      width: clamp(6px, 1.8cqw, 9px);
+      height: clamp(6px, 1.8cqw, 9px);
+      border-radius: 50%;
+      background: var(--leaf-gold);
+      opacity: 0.26;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .corner-dot.tr { top: 16px; right: 20px; }
+    .corner-dot.bl { bottom: 18px; left: 22px; opacity: 0.18; }
+    .postcard.is-future .corner-dot { background: var(--future-lilac); }
+
+    /* ===== 郵票：圖標由卡片配置驅動 ===== */
+    .stamp {
+      position: absolute;
+      top: clamp(14px, 5cqw, 24px); right: clamp(14px, 5cqw, 24px);
+      width: clamp(38px, 11cqw, 52px); height: clamp(44px, 13cqw, 60px);
+      border: 1.5px dotted var(--accent-deep); border-radius: 6px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      font-family: "Snell Roundhand", "Apple Chancery", Georgia, cursive;
+      color: var(--accent-deep);
+      font-size: clamp(0.62rem, 2.2cqw, 0.8rem);
+      transform: rotate(5deg); opacity: 0.8; background: #fef9f0;
+      box-shadow: 0 2px 8px rgba(181,131,90,0.1); line-height: 1.3;
+      overflow: hidden;
+    }
+
+    .stamp .stamp-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(14px, 4.2cqw, 20px);
+      height: clamp(14px, 4.2cqw, 20px);
+      margin-bottom: 1px;
+      line-height: 1;
+      font-size: clamp(0.75rem, 2.8cqw, 1rem);
+      color: var(--accent-deep);
+    }
+    .stamp .stamp-icon svg { width: 100%; height: 100%; display: block; }
+    .stamp .stamp-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .postcard.is-future .stamp {
+      border-color: var(--hyacinth-border);
+      color: var(--hyacinth-main);
+      background: #faf9fe;
+    }
+    .postcard.is-future .stamp .stamp-icon { color: var(--hyacinth-main); }
+
+    .handwriting-top {
+      font-family: "Snell Roundhand", "Apple Chancery", Georgia, cursive;
+      font-style: italic; font-size: clamp(1rem, 3.8cqw, 1.35rem);
+      color: var(--accent-ginkgo); letter-spacing: 0.04em;
+      margin-bottom: 8px; position: relative; display: inline-block; max-width: 100%;
+    }
+    .handwriting-top::after {
+      content: ""; position: absolute; bottom: -4px; left: 10%; width: 80%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--leaf-gold), transparent);
+    }
+
+    @import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.1.0/style.css");
+
+    h1 {
+      font-family: "LXGW WenKai TC", "Songti TC", "Noto Serif CJK TC", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 4.8cqw, 2.2rem);
+      letter-spacing: clamp(0.08em, 1.4cqw, 0.18em);
+      color: var(--ink-dark); margin-top: 4px; margin-bottom: 8px; padding-left: 0.18em;
+      position: relative; display: inline-block;
+    }
+    h1 .leaf-icon { display: inline-block; font-size: 1.15rem; margin: 0 4px; transform: rotate(-10deg); color: var(--leaf-green); }
+
+    .date-badge {
+      display: inline-block; font-size: clamp(0.72rem, 2.2cqw, 0.85rem);
+      color: var(--ink-muted); background: #faf3e9; padding: 5px 18px;
+      border-radius: 20px; margin-top: 10px; margin-bottom: 15px; letter-spacing: 0.06em;
+      border: 1px solid #eee0cc; position: relative;
+    }
+    .date-badge::before, .date-badge::after {
+      content: "✨"; font-size: 0.7rem; position: absolute; top: 50%;
+      transform: translateY(-50%); opacity: 0.6;
+    }
+    .date-badge::before { left: 0px; }
+    .date-badge::after { right: 0px; }
+
+    .countdown {
+      margin-bottom: 12px; padding: 18px 14px; border-radius: 16px;
+      background: linear-gradient(145deg, #fdf8f0, #faf3e8);
+      border: 1px solid #ede4d7; position: relative; overflow: hidden;
+    }
+    .countdown::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--leaf-gold), var(--leaf-green), var(--leaf-gold));
+      opacity: 0.6; border-radius: 16px 16px 0 0;
+    }
+    .countdown-primary {
+      font-size: clamp(1.4rem, 6cqw, 2.2rem); font-weight: 700;
+      color: var(--accent-deep); line-height: 1.2; letter-spacing: 0.02em;
+    }
+    .countdown-primary .num { font-variant-numeric: tabular-nums; }
+    .countdown-primary .unit {
+      font-size: 0.55em; margin-left: 4px; color: var(--ink-muted);
+      font-weight: 400; letter-spacing: 0.05em;
+    }
+    .countdown-detail {
+      margin-top: 4px; font-size: clamp(0.85rem, 3cqw, 1.05rem);
+      color: var(--ink-muted); letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums; line-height: 1.7;
+    }
+    .countdown-detail.hidden { display: none; }
+
+    .quote-box {
+      position: relative; padding: 18px 16px; margin-bottom: 20px;
+      border-top: 1px solid #f0e8dc; border-bottom: 1px solid #f0e8dc;
+      font-size: clamp(0.82rem, 2.5cqw, 0.95rem); line-height: 1.85;
+      color: #5c5044; font-weight: bold;
+      background: linear-gradient(180deg, transparent, rgba(233,196,106,0.05), transparent);
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .quote-box::before {
+      content: "❝"; position: absolute; top: -6px; left: 4px; font-size: 1.6rem;
+      color: var(--leaf-gold); opacity: 0.6; font-family: Georgia, serif;
+    }
+    .quote-box::after {
+      content: "❞"; position: absolute; bottom: -14px; right: 4px; font-size: 1.6rem;
+      color: var(--leaf-gold); opacity: 0.6; font-family: Georgia, serif;
+    }
+    .quote-sign { font-size: 0.8em; color: var(--ink-muted); display: inline-block; margin-top: 6px; }
+
+    .milestone {
+      font-size: clamp(0.74rem, 2.2cqw, 0.85rem); color: var(--ink-muted);
+      background: linear-gradient(135deg, #fdfaf3, #faf3e6);
+      padding: 10px 18px; border-radius: 12px; display: inline-flex;
+      align-items: center; gap: 6px; border: 1px solid #eee0cc;
+      position: relative; transition: all 0.3s ease;
+    }
+    .milestone:hover { box-shadow: 0 4px 16px rgba(181,131,90,0.12); }
+    .milestone strong { color: var(--accent-deep); font-weight: 600; }
+    .milestone .leaf-emoji { font-size: 1rem; animation: gentleSway 3s ease-in-out infinite; display: inline-block; }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-8deg); }
+    }
+
+    .secret-btn {
+      position: absolute;
+      bottom: clamp(14px, 4cqw, 18px); right: clamp(14px, 4.4cqw, 20px);
+      width: clamp(34px, 9cqw, 40px); height: clamp(34px, 9cqw, 40px);
+      border-radius: 50%; border: 1.5px solid #e6d8c7; background: #fffaf2;
+      color: var(--accent-deep); font-size: clamp(0.9rem, 2.6cqw, 1.05rem);
+      cursor: pointer; display: flex; justify-content: center; align-items: center;
+      box-shadow: 0 3px 12px rgba(181,131,90,0.12);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      z-index: 2;
+    }
+    .secret-btn:hover { transform: scale(1.1) rotate(-8deg); background: #f9efe2; box-shadow: 0 5px 18px rgba(181,131,90,0.2); }
+    .postcard.is-future .secret-btn { border-color: var(--hyacinth-border); color: var(--hyacinth-main); background: #faf9fe; }
+    .postcard.is-future .secret-btn:hover { background: var(--hyacinth-soft); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(58,49,40,0.45);
+      backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center;
+      padding: 20px; z-index: 100; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { display: flex; opacity: 1; }
+    .letter-paper {
+      background: #fffdf8; max-width: 380px; width: 100%; padding: 36px 30px 30px;
+      border-radius: 20px; border: 1px solid #e6d8c7;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15); position: relative;
+      text-align: left; line-height: 1.9; font-size: 0.95rem; color: var(--ink-dark);
+      transform: translateY(12px); transition: transform 0.3s ease;
+      background-image:
+        linear-gradient(180deg, rgba(233,196,106,0.03), transparent 30%),
+        linear-gradient(0deg, rgba(121,116,184,0.04), transparent 30%);
+    }
+    .modal-overlay.active .letter-paper { transform: translateY(0); }
+    .letter-title {
+      font-family: "Snell Roundhand", "Apple Chancery", Georgia, cursive;
+      font-style: italic; font-size: 1.5rem; color: var(--accent-ginkgo);
+      margin-bottom: 12px; position: relative; display: inline-block;
+    }
+    .letter-title::after {
+      content: ""; position: absolute; bottom: -4px; left: 0; width: 100%; height: 1.5px;
+      background: linear-gradient(90deg, var(--leaf-gold), var(--hyacinth-main), transparent);
+    }
+    .letter-sign { margin-top: 20px; text-align: right; font-size: 0.88rem; color: var(--ink-muted); font-style: italic; }
+    .close-letter {
+      margin-top: 22px; width: 100%; padding: 10px; border: none;
+      background: linear-gradient(135deg, #f5ede1, #ebe9f7); color: var(--ink-dark);
+      border-radius: 10px; font-family: inherit; font-size: 0.85rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .close-letter:hover { background: linear-gradient(135deg, #efe5d6, #e2ddf2); transform: translateY(-1px); }
+
+    /* ===== 底部導航 ===== */
+    .card-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 5px;
+      border-radius: 999px;
+      border: 1.5px solid #e6d8c7;
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 22px rgba(181, 131, 90, 0.16);
+    }
+
+    .card-nav .nav-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #e6d8c7;
+      background: #fffaf2;
+      color: var(--accent-deep);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .card-nav .nav-arrow:hover {
+      transform: translateY(-2px);
+      background: var(--hyacinth-soft);
+      border-color: var(--hyacinth-border);
+      color: var(--hyacinth-main);
+    }
+
+    .nav-jump {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-jump-input {
+      width: 50px;
+      height: 30px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dark);
+      background: #fffdf8;
+      border: 1px solid #e6d8c7;
+      border-radius: 10px;
+      padding: 0 8px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-jump-input:focus {
+      border-color: var(--hyacinth-main);
+      box-shadow: 0 0 0 3px rgba(121, 116, 184, 0.16);
+    }
+    .nav-jump-input::-webkit-outer-spin-button,
+    .nav-jump-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .nav-jump-input { -moz-appearance: textfield; appearance: textfield; }
+
+    .nav-jump-btn {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid #e6d8c7;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f5ede1, #ebe9f7);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .nav-jump-btn:hover {
+      background: linear-gradient(135deg, #efe5d6, #e2ddf2);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 360px) {
+      .card-nav { gap: 6px; padding: 6px 8px; }
+      .card-nav .nav-arrow { width: 40px; height: 40px; }
+      .nav-jump-input { width: 52px; }
+      .nav-jump-btn { padding: 0 10px; }
+    }
+
+    @media (max-width: 400px) {
+      .postcard { padding: 44px 32px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .falling, .milestone .leaf-emoji { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="petal-field" id="petal-field" aria-hidden="true"></div>
+
+  <main class="cards-wrap" id="cards-wrap"></main>
+
+  <nav class="card-nav" aria-label="卡片導航">
+    <button id="prev-card" class="nav-arrow" title="上一張" aria-label="上一張">‹</button>
+
+    <form class="nav-jump" id="nav-jump-form" autocomplete="off">
+      <input
+        id="card-jump-input"
+        class="nav-jump-input"
+        type="number"
+        min="0"
+        step="1"
+        inputmode="numeric"
+        aria-label="輸入卡片號碼並跳轉"
+        placeholder="#"
+      />
+      <button type="submit" class="nav-jump-btn">GO</button>
+    </form>
+
+    <button id="next-card" class="nav-arrow" title="下一張" aria-label="下一張">›</button>
+  </nav>
+
+  <div class="modal-overlay" id="secret-modal">
+    <div class="letter-paper" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <div class="letter-title" id="letter-title">A Little Note for You</div>
+      <div id="letter-body"></div>
+      <div class="letter-sign" id="letter-sign"></div>
+      <button class="close-letter" id="close-secret">收好小紙條</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       背景圖：URL 優先，失敗退回 base64
+       ============================================================ */
+    (function setupBackground() {
+      const BG_URL = "https://raw.githubusercontent.com/WhiteCourtyard/BlissGinkgo/refs/heads/main/Pic/home/bg-18.webp1";
+      const BG_FALLBACK = "";
+
+      const root = document.documentElement;
+      const probe = new Image();
+
+      probe.onload = () => {
+        root.style.setProperty("--bg-photo", `url("${BG_URL}")`);
+      };
+      probe.onerror = () => {
+        root.style.setProperty("--bg-photo", `url("${BG_FALLBACK}")`);
+      };
+      probe.src = BG_URL;
+    })();
+
+    /* ============================================================
+       背景飄落：花瓣 
+       ============================================================ */
+(function setupFalling() {
+  const field = document.getElementById("petal-field");
+  if (!field) return;
+
+  const PETAL_SVG = `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 4 C28 10, 33 18, 30 27 C28 33, 24 36, 20 36 C16 36, 12 33, 10 27 C7 18, 12 10, 20 4 Z" fill="rgba(233,196,106,0.5)"/>
+    <path d="M20 10 C24 14, 26 20, 24 26" stroke="rgba(255,248,230,0.55)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  </svg>`;
+
+  const makePetal = () => {
+    const el = document.createElement("div");
+    el.className = "falling petal";
+    const size = 10 + Math.random() * 16;
+    el.style.width = size + "px";
+    el.style.height = size + "px";
+    el.style.left = (3 + Math.random() * 94) + "%";
+    el.style.animationDuration = (18 + Math.random() * 16) + "s";
+    el.style.animationDelay = (-Math.random() * 30) + "s";
+    el.innerHTML = PETAL_SVG;
+    field.appendChild(el);
+  };
+
+  for (let i = 0; i < 109; i++) makePetal();  //>
+})();
+
+    /* ============================================================
+       全域預設
+       ============================================================ */
+    const GLOBAL_PRESET = "total dd | dd hh mm ss";
+    const GLOBAL_MILESTONE_MODE = "nearest";
+
+    const PRESET_LABELS = {
+      "total dd": "N 天",
+      "total ww": "N 週（不足一週不計）",
+      "total MM": "N 個月（不足一個月不計）",
+      "total yyyy": "N 年（不足一年不計；未滿一年顯示 N 個月）",
+      "total yyyy dd": "N 年 M 天（M = 整年後剩餘天，月折算成天）",
+      "auto": "自動：<60天→天、<730天→月、否則→年", //>
+      "milestone": "里程碑（週年 / 百天，依 milestoneMode）",
+      "total dd | dd hh mm ss": "主行 N 天；副行 dd 天 hh:mm:ss",
+      "total dd | yyyy MM dd hh mm ss": "主行 N 天；副行 yyyy 年 MM 個月 dd 天 hh:mm:ss",
+      "total dd |": "主行 N 天（無副行）",
+      "total dd | yyyy MM dd": "主行 N 天；副行 yyyy 年 MM 個月 dd 天",
+      "total yyyy | yyyy MM dd": "主行 N 年；副行 yyyy 年 MM 個月 dd 天",
+      "total ww | dd hh mm ss": "主行 N 週；副行 dd 天 hh:mm:ss",
+      "total MM | MM dd": "主行 N 個月；副行 MM 個月 dd 天",
+      "milestone | dd hh mm ss": "主行里程碑；副行 dd 天 hh:mm:ss",
+      "total dd | yyyy MM dd hh mm ss #unit": "主行 N 天；副行完整中文單位（年 個月 天 時 分 秒）",
+      "total dd | yyyy MM dd hh mm ss #compact": "主行 N 天；副行英文縮寫（y mo d h m s）",
+      "total dd | dd hh mm ss #colon": "主行 N 天；副行 dd 天 hh:mm:ss（冒號樣式，預設）"
+    };
+
+    /* ============================================================
+       卡片資料
+       - stampIcon 可寫：emoji、SVG 字串、圖片 URL
+       - 郵票日期不再手寫，會自動從 start 推導
+       ============================================================ */
+    const CARDS = [
+      {
+        id: 1,
+        start: "1998-08-31T00:00:00+08:00",
+        title: "⛅ Calia出生日",
+        subtitle: "The day Calia arrived",
+        dateLabel: "1998 年 8 月 31 日 - 香港",
+        stampIcon: "🌱",
+        quote: "「世界因為你的到來，<br>多了一份溫柔的光。」",
+        quoteSign: "—— 給 Calia",
+        note: "親愛的 Calia：<br><br>謝謝你在 1998 年 8 月 31 日來到這個世界。願你往後的每一年，都像銀杏葉一樣，即使季節更替，也帶著溫暖的金色。",
+        noteSign: "—— 一直祝福你的我",
+        preset: "total MM dd | yyyy MM dd",
+        milestoneMode: "anniversary"
+      },
+      {
+        id: 2,
+        start: "2025-07-15T08:00:00+08:00",
+        title: "初識之始",
+        subtitle: "Since the day we met",
+        dateLabel: "2025 年 7 月 15 日 · 08:00 - 香港",
+        stampIcon: "☀️",
+        quote: "「故事從那年夏天的清晨開始，<br>往後的每一秒，<br>都是溫柔的延續。」",
+        quoteSign: "—— 銀杏葉落，思念不落",
+        note: "很高興在 2025 年 7 月 15 日的早晨遇見你。<br><br>時間一直在往前走，但每當打開這個頁面，都會想起最初心動的那一刻。謝謝你出現在我的生命裡，願我們還有無數個春夏秋冬。",
+        noteSign: "—— 永遠珍惜你的我",
+        preset: "total dd | yyyy MM dd hh mm ss"
+      },
+      {
+        id: 3,
+        start: "2025-08-22T16:00:00+08:00",
+        title: "一起吃飯",
+        subtitle: "A meal to remember",
+        dateLabel: "2025 年 8 月 22 日 · 18:00 - 香港",
+        stampIcon: "🍚",
+        quote: "「那天的飯菜很普通，<br>但因為有你，<br>成了值得記住的一餐。」",
+        quoteSign: "—— 餐桌上的小確幸",
+        note: "2025 年 8 月 22 日，我們一起吃了一頓飯。<br><br>沒有特別的菜色，卻有說不完的話。謝謝你願意把時間分給我，願我們還有無數頓這樣的飯。",
+        noteSign: "—— 想再一起吃頓飯的我",
+        preset: "total dd | dd hh mm ss",
+        milestoneMode: "hundred"
+      },
+      {
+        id: 4,
+        start: "2027-08-22T00:00:00+08:00",
+        title: "下次吃飯",
+        subtitle: "A meal to remember",
+        dateLabel: "2027 年 8 月 22 日 - 香港",
+        stampIcon: "🍽️",
+        quote: "「那天的飯菜很普通，<br>但因為有你，成了值得記住的一餐。」",
+        quoteSign: "—— 餐桌上的小確幸",
+        note: "2027 年 8 月 22 日，我們約好要再一起吃一頓飯。<br><br>沒有特別的菜色，卻有說不完的話。謝謝你願意把時間分給我，願我們還有無數頓這樣的飯。",
+        noteSign: "—— 想再一起吃頓飯的我",
+        preset: "total dd | dd hh mm ss"
+      }
+    ];
+
+    /* ============================================================
+       工具
+       ============================================================ */
+    const SUNBURST_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="2.2" stroke-linecap="round"> 
+      <path d="M2 2 L38 2"/>
+      <path d="M2 2 L2 38"/>
+      <path d="M2 2 L30 10"/>
+      <path d="M2 2 L10 30"/>
+      <path d="M2 2 L24 24"/>
+      <path d="M2 2 L44 6"/>
+      <path d="M2 2 L6 44"/>
+      <path d="M2 2 L18 38"/>
+      <path d="M2 2 L38 18"/>
+      <path d="M2 2 L14 14"/>
+    </svg>`;
+
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const UNIT_ORDER = ["years", "months", "days", "hours", "minutes", "seconds"];
+
+    /* 從起始日產生郵票日期：YYYY + MM·DD */
+    function formatStampDate(iso) {
+      const d = new Date(iso);
+      const year = d.getFullYear();
+      const month = pad2(d.getMonth() + 1);
+      const day = pad2(d.getDate());
+      return { top: String(year), bottom: `${month}·${day}` };
+    }
+
+    /* 將 stampIcon 配置轉成 HTML：emoji / SVG / 圖片 URL */
+    function renderStampIcon(icon) {
+      if (!icon) return "";
+      const value = String(icon).trim();
+
+      if (value.startsWith("<svg")) {
+        return `<span class="stamp-icon">${value}</span>`;
+      }
+
+      const isImageUrl =
+        value.startsWith("http://") ||
+        value.startsWith("https://") ||
+        value.startsWith("data:") ||
+        value.startsWith("/") ||
+        value.startsWith("./") ||
+        value.startsWith("../");
+
+      if (isImageUrl) {
+        return `<span class="stamp-icon"><img src="${value}" alt="" loading="lazy" /></span>`;
+      }
+
+      return `<span class="stamp-icon" aria-hidden="true">${value}</span>`;
+    }
+
+    function addUnit(date, unit, n = 1) {
+      const d = new Date(date.getTime());
+      if (unit === "years") {
+        const targetYear = d.getFullYear() + n;
+        const month = d.getMonth();
+        const day = d.getDate();
+        d.setFullYear(targetYear, month, 1);
+        const maxDay = new Date(targetYear, month + 1, 0).getDate();
+        d.setDate(Math.min(day, maxDay));
+      } else if (unit === "months") {
+        const targetMonth = d.getMonth() + n;
+        const day = d.getDate();
+        d.setDate(1);
+        d.setMonth(targetMonth);
+        const maxDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        d.setDate(Math.min(day, maxDay));
+      } else if (unit === "days") {
+        d.setDate(d.getDate() + n);
+      } else if (unit === "hours") {
+        d.setHours(d.getHours() + n);
+      } else if (unit === "minutes") {
+        d.setMinutes(d.getMinutes() + n);
+      } else if (unit === "seconds") {
+        d.setSeconds(d.getSeconds() + n);
+      }
+      return d;
+    }
+
+    function convertRemain(ms, unit) {
+      const divisors = {
+        years: 365.2425 * 86400000,
+        months: 30.436875 * 86400000,
+        days: 86400000,
+        hours: 3600000,
+        minutes: 60000,
+        seconds: 1000
+      };
+      return Math.floor(ms / divisors[unit]);
+    }
+
+    function computeUnits(start, now, units) {
+      const result = {};
+      if (!units.length) return result;
+      const ordered = UNIT_ORDER.filter(u => units.includes(u));
+      let cursor = new Date(start.getTime());
+
+      for (let i = 0; i < ordered.length; i++) {
+        const u = ordered[i];
+        const isLast = i === ordered.length - 1;
+        if (isLast) {
+          const remainMs = now.getTime() - cursor.getTime();
+          result[u] = Math.max(0, convertRemain(remainMs, u));
+        } else {
+          let count = 0;
+          let next = addUnit(cursor, u, 1);
+          while (next.getTime() <= now.getTime()) {
+            cursor = next;
+            count++;
+            next = addUnit(cursor, u, 1);
+          }
+          result[u] = count;
+        }
+      }
+      return result;
+    }
+
+    function parsePreset(str) {
+      let style = "colon";
+      const styleMatch = str.match(/#(\w+)$/);
+      if (styleMatch) {
+        const raw = styleMatch[1];
+        style = ["colon", "unit", "compact"].includes(raw) ? raw : "colon";
+        str = str.replace(/#\w+$/, "").trim();
+      }
+
+      const [primaryStr, detailStr = ""] = str.split("|").map(s => s.trim());
+
+      const unitMap = {
+        "yyyy": "years",
+        "MM": "months",
+        "dd": "days",
+        "hh": "hours",
+        "mm": "minutes",
+        "ss": "seconds"
+      };
+
+      let primary = "days";
+      let primaryUnits = [];
+      const tokens = primaryStr.split(/\s+/);
+
+      if (tokens[0] === "total") {
+        const unitTokens = tokens.slice(1);
+        if (unitTokens.length === 1 && unitTokens[0] === "ww") {
+          primary = "weeks";
+        } else if (unitTokens.length === 1 && unitTokens[0] === "MM") {
+          primary = "months";
+        } else if (unitTokens.length === 1 && unitTokens[0] === "yyyy") {
+          primary = "years";
+        } else if (unitTokens.length === 1 && unitTokens[0] === "dd") {
+          primary = "days";
+        } else {
+          primaryUnits = unitTokens.map(u => unitMap[u]).filter(Boolean);
+          primary = primaryUnits.length ? "custom" : "days";
+        }
+      } else if (tokens[0] === "auto") {
+        primary = "auto";
+      } else if (tokens[0] === "milestone") {
+        primary = "milestone";
+      }
+
+      const units = detailStr
+        ? detailStr.split(/\s+/).map(u => unitMap[u]).filter(Boolean)
+        : [];
+
+      return {
+        primary,
+        primaryUnits,
+        showDetail: units.length > 0,
+        units,
+        detailStyle: style,
+        hideZeroUnits: true,
+        zeroPad: true
+      };
+    }
+
+    /* ============================================================
+       建立卡片
+       ============================================================ */
+    const wrap = document.getElementById("cards-wrap");
+
+    CARDS.forEach((c) => {
+      const el = document.createElement("article");
+      el.className = "postcard";
+      el.id = `card-${c.id}`;
+      el.dataset.cardId = c.id;
+      el.title = `No. ${pad2(c.id)} · ${c.title}`;
+
+      const stampDate = formatStampDate(c.start);
+      const stampIconHtml = renderStampIcon(c.stampIcon);
+
+      el.innerHTML = `
+        <span class="card-index">No. ${pad2(c.id)}</span>
+        <span class="future-badge" data-role="future-badge">即將</span>
+        <div class="corner-mark sun tl" aria-hidden="true">${SUNBURST_SVG}</div>
+        <div class="corner-mark sun br" aria-hidden="true">${SUNBURST_SVG}</div>
+        <span class="corner-dot tr" aria-hidden="true"></span>
+        <span class="corner-dot bl" aria-hidden="true"></span>
+        <div class="stamp">
+          ${stampIconHtml}
+          ${stampDate.top}<br>${stampDate.bottom}
+        </div>
+
+        <div class="title-block">
+          <div class="handwriting-top">${c.subtitle}</div>
+          <h1><span class="leaf-icon"></span>${c.title}<span class="leaf-icon"></span></h1>
+        </div>
+
+        <div class="date-badge"><time datetime="${c.start}">${c.dateLabel}</time></div>
+
+        <div class="countdown">
+          <div class="countdown-primary" data-role="primary">
+            <span class="num">0</span><span class="unit">天</span>
+          </div>
+          <div class="countdown-detail" data-role="detail"></div>
+        </div>
+
+        <div class="quote-box">${c.quote}<br><span class="quote-sign">${c.quoteSign}</span></div>
+        <div class="milestone" data-role="milestone"><span class="leaf-emoji">🌱</span> 正在成長...</div>
+        <button class="secret-btn" data-role="open-secret" title="給你的小紙條" aria-label="打開小紙條" aria-haspopup="dialog">✉️</button>
+      `;
+      wrap.appendChild(el);
+    });
+
+    /* ============================================================
+       狀態
+       ============================================================ */
+    const cardState = CARDS.map((c) => ({
+      data: c,
+      cfg: parsePreset(c.preset || GLOBAL_PRESET),
+      startStr: c.start,
+      startDate: new Date(c.start).getTime(),
+      milestoneMode: c.milestoneMode || GLOBAL_MILESTONE_MODE,
+      el: document.getElementById(`card-${c.id}`)
+    }));
+
+    /* ============================================================
+       格式化
+       ============================================================ */
+    function formatPrimary(parts, totalDays, cfg) {
+      const p = cfg.primary;
+      if (p === "days")  return { num: totalDays, unit: "天" };
+      if (p === "weeks") return { num: Math.floor(totalDays / 7), unit: "週" };
+      if (p === "months") {
+        const months = parts.years * 12 + parts.months;
+        return { num: months, unit: "個月" };
+      }
+      if (p === "years") {
+        if (parts.years === 0) return { num: parts.months, unit: "個月" };
+        return { num: parts.years, unit: "年" };
+      }
+      if (p === "milestone") return null;
+      if (totalDays < 60) return { num: totalDays, unit: "天" };
+      if (totalDays < 730) {
+        const months = parts.years * 12 + parts.months;
+        return { num: months, unit: "個月" };
+      }
+      return { num: parts.years, unit: "年" };
+    }
+
+    function formatPrimaryCustom(values, cfg) {
+      const unitMap = { years: "年", months: "個月", days: "天", hours: "時", minutes: "分", seconds: "秒" };
+      const ordered = UNIT_ORDER.filter(u => cfg.primaryUnits.includes(u));
+      const fragments = [];
+      ordered.forEach((u) => {
+        const v = values[u] ?? 0;
+        fragments.push(`<span class="num">${v}</span><span class="unit">${unitMap[u]}</span>`);
+      });
+      return fragments.join(" ");
+    }
+
+    function formatDetail(values, cfg) {
+      const unitMap = { years: "年", months: "個月", days: "天", hours: "時", minutes: "分", seconds: "秒" };
+      const shortMap = { years: "y", months: "mo", days: "d", hours: "h", minutes: "m", seconds: "s" };
+
+      const ordered = UNIT_ORDER.filter(u => cfg.units.includes(u));
+      const dateParts = [];
+      const timeParts = [];
+
+      ordered.forEach((u) => {
+        const v = values[u] ?? 0;
+        if (cfg.hideZeroUnits && v === 0 && u !== "seconds") return;
+
+        if (u === "hours" || u === "minutes" || u === "seconds") {
+          const val = cfg.zeroPad ? pad2(v) : String(v);
+          if (cfg.detailStyle === "colon") timeParts.push(val);
+          else if (cfg.detailStyle === "compact") timeParts.push(val + shortMap[u]);
+          else timeParts.push(val + " " + unitMap[u]);
+        } else {
+          if (cfg.detailStyle === "compact") dateParts.push(v + shortMap[u]);
+          else dateParts.push(v + " " + unitMap[u]);
+        }
+      });
+
+      let text = dateParts.join(" ");
+      if (timeParts.length) {
+        text += (text ? " " : "") + timeParts.join(cfg.detailStyle === "colon" ? ":" : " ");
+      }
+      return text;
+    }
+
+    /* ============================================================
+       更新
+       ============================================================ */
+    function updateCard(state) {
+      const now = new Date();
+      const nowMs = now.getTime();
+      const isFuture = state.startDate > nowMs;
+
+      const el = state.el;
+      const primaryEl = el.querySelector('[data-role="primary"]');
+      const detailEl = el.querySelector('[data-role="detail"]');
+      const milestoneEl = el.querySelector('[data-role="milestone"]');
+
+      el.classList.toggle("is-future", isFuture);
+
+      if (isFuture) {
+        const remainMs = state.startDate - nowMs;
+        const remainDays = Math.ceil(remainMs / 86400000);
+
+        primaryEl.innerHTML = `<span class="unit">還有</span> <span class="num">${remainDays}</span> <span class="unit">天</span>`;
+
+        if (state.cfg.showDetail) {
+          detailEl.classList.remove("hidden");
+          const values = computeUnits(now, new Date(state.startDate), state.cfg.units);
+          detailEl.textContent = "距離開始 " + formatDetail(values, state.cfg);
+        } else {
+          detailEl.classList.add("hidden");
+        }
+
+        milestoneEl.style.display = "";
+        milestoneEl.innerHTML = `<span class="leaf-emoji">🌱</span> 距離開始還有 <strong>${remainDays}</strong> 天`;
+        return;
+      }
+
+      const diff = Math.max(0, nowMs - state.startDate);
+      const totalDays = Math.floor(diff / 86400000);
+      const startObj = new Date(state.startStr);
+
+      if (state.cfg.primary === "milestone") {
+        const ms = computeMilestone(state, totalDays, nowMs);
+        primaryEl.innerHTML = ms.primaryHtml;
+      } else if (state.cfg.primary === "custom") {
+        const base = computeUnits(startObj, now, ["years", "months", "days"]);
+        const primaryValues = {};
+        state.cfg.primaryUnits.forEach((u) => {
+          if (u === "years") {
+            primaryValues.years = base.years;
+          } else if (u === "months") {
+            primaryValues.months = state.cfg.primaryUnits.includes("years")
+              ? base.months
+              : base.years * 12 + base.months;
+          } else if (u === "days") {
+            primaryValues.days = base.days;
+          } else if (u === "hours") {
+            primaryValues.hours = 0;
+          } else if (u === "minutes") {
+            primaryValues.minutes = 0;
+          } else if (u === "seconds") {
+            primaryValues.seconds = 0;
+          }
+        });
+        primaryEl.innerHTML = formatPrimaryCustom(primaryValues, state.cfg);
+      } else {
+        const partsForPrimary = computeUnits(startObj, now, ["years", "months", "days"]);
+        const primary = formatPrimary(partsForPrimary, totalDays, state.cfg);
+        primaryEl.innerHTML = `<span class="num">${primary.num}</span><span class="unit">${primary.unit}</span>`;
+      }
+
+      if (state.cfg.showDetail) {
+        detailEl.classList.remove("hidden");
+        const values = computeUnits(startObj, now, state.cfg.units);
+        detailEl.textContent = formatDetail(values, state.cfg);
+      } else {
+        detailEl.classList.add("hidden");
+      }
+
+      if (state.cfg.primary !== "milestone") {
+        const ms = computeMilestone(state, totalDays, nowMs);
+        milestoneEl.style.display = "";
+        milestoneEl.innerHTML = ms.milestoneHtml;
+      } else {
+        milestoneEl.style.display = "none";
+      }
+    }
+
+    function computeMilestone(state, currentDays, nowMs) {
+      const startObj = new Date(state.startStr);
+
+      const nextHundred = (Math.floor(currentDays / 100) + 1) * 100;
+      const nextHundredTime = state.startDate + nextHundred * 86400000;
+      const daysToHundred = Math.ceil((nextHundredTime - nowMs) / 86400000);
+
+      let nextYear = new Date(nowMs).getFullYear();
+      let nextAnniv = new Date(state.startStr);
+      nextAnniv.setFullYear(nextYear);
+      if (nextAnniv.getTime() <= nowMs) {
+        nextYear += 1;
+        nextAnniv.setFullYear(nextYear);
+      }
+      const annivCount = nextYear - startObj.getFullYear();
+      const daysToAnniv = Math.ceil((nextAnniv.getTime() - nowMs) / 86400000);
+
+      let mode = state.milestoneMode || "nearest";
+      let showAnniv;
+      if (mode === "hundred") showAnniv = false;
+      else if (mode === "anniversary") showAnniv = true;
+      else showAnniv = daysToAnniv <= daysToHundred;
+
+      if (showAnniv) {
+        return {
+          primaryHtml: `<span class="unit">距 ${annivCount} 週年還有</span> <span class="num">${daysToAnniv}</span> <span class="unit">天</span>`,
+          milestoneHtml: `<span class="leaf-emoji">🎉</span> 距離 <strong>${annivCount} 週年</strong> 還有 <strong>${daysToAnniv}</strong> 天`
+        };
+      }
+      return {
+        primaryHtml: `<span class="unit">距 ${nextHundred} 天還有</span> <span class="num">${daysToHundred}</span> <span class="unit">天</span>`,
+        milestoneHtml: `<span class="leaf-emoji">🌹</span> 距離 <strong>${nextHundred} 天</strong> 還有 <strong>${daysToHundred}</strong> 天`
+      };
+    }
+
+    function tick() { cardState.forEach(updateCard); }
+    tick();
+    setInterval(tick, 1000);
+
+    /* ============================================================
+       Modal
+       ============================================================ */
+    const modal = document.getElementById("secret-modal");
+    const letterBody = document.getElementById("letter-body");
+    const letterSign = document.getElementById("letter-sign");
+    const closeBtn = document.getElementById("close-secret");
+    let lastFocused = null;
+
+    function openModal(cardData) {
+      letterBody.innerHTML = `<p>${cardData.note}</p><p style="margin-top:12px;font-size:0.88rem;color:var(--ink-muted);font-style:italic;">🍂 就像銀杏葉，即使飄落，也帶著溫暖的金色。</p>`;
+      letterSign.textContent = cardData.noteSign;
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+      lastFocused = document.activeElement;
+      closeBtn.focus();
+    }
+    function closeModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+    });
+
+    wrap.addEventListener("click", (e) => {
+      const btn = e.target.closest('[data-role="open-secret"]');
+      if (!btn) return;
+      const cardEl = btn.closest(".postcard");
+      const id = Number(cardEl.dataset.cardId);
+      const data = CARDS.find((c) => c.id === id);
+      if (data) openModal(data);
+    });
+
+    /* ============================================================
+       錨點跳轉
+       ============================================================ */
+    function flashCard(el) {
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 1200);
+    }
+    function scrollToHash() {
+      const hash = location.hash.replace("#", "");
+      if (!hash) return;
+      const id = Number(hash);
+      if (!Number.isFinite(id)) return;
+      const target = document.getElementById(`card-${id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        flashCard(target);
+      }
+    }
+    window.addEventListener("hashchange", scrollToHash);
+    window.addEventListener("load", scrollToHash);
+
+    /* ============================================================
+       目前卡片狀態
+       ============================================================ */
+    let currentIndex = 0;
+
+    function getCards() {
+      return Array.from(document.querySelectorAll(".postcard"));
+    }
+
+    function indexFromHash() {
+      const cards = getCards();
+      const hash = location.hash.replace("#", "");
+      const id = Number(hash);
+      if (!Number.isFinite(id)) return null;
+      const idx = cards.findIndex((el) => Number(el.dataset.cardId) === id);
+      return idx >= 0 ? idx : null;
+    }
+
+    function currentCardIndex() {
+      return currentIndex;
+    }
+
+    function goTo(index) {
+      const cards = getCards();
+      const i = Math.max(0, Math.min(cards.length - 1, index));
+      currentIndex = i;
+      const id = cards[i].dataset.cardId;
+      history.replaceState(null, "", `#${id}`);
+      cards[i].scrollIntoView({ behavior: "smooth", block: "start" });
+      flashCard(cards[i]);
+      syncJumpInput();
+    }
+
+    document.getElementById("prev-card").addEventListener("click", () => {
+      goTo(currentCardIndex() - 1);
+    });
+    document.getElementById("next-card").addEventListener("click", () => {
+      goTo(currentCardIndex() + 1);
+    });
+
+    /* ============================================================
+       跳轉輸入框
+       ============================================================ */
+    const jumpForm = document.getElementById("nav-jump-form");
+    const jumpInput = document.getElementById("card-jump-input");
+
+    const minCardId = Math.min(...CARDS.map(c => c.id));
+    const maxCardId = Math.max(...CARDS.map(c => c.id));
+    jumpInput.min = minCardId;
+    jumpInput.max = maxCardId;
+
+    function syncJumpInput() {
+      if (document.activeElement === jumpInput) return;
+      const cards = getCards();
+      const el = cards[currentIndex];
+      if (!el) return;
+      jumpInput.value = Number(el.dataset.cardId);
+    }
+
+    (function initFromHash() {
+      const idx = indexFromHash();
+      if (idx !== null) {
+        currentIndex = idx;
+      }
+      syncJumpInput();
+    })();
+
+    window.addEventListener("hashchange", () => {
+      const idx = indexFromHash();
+      if (idx !== null) {
+        currentIndex = idx;
+        syncJumpInput();
+      }
+    });
+    window.addEventListener("load", syncJumpInput);
+
+    let scrollTimer = null;
+    let programmaticScroll = false;
+
+    const originalScrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (...args) {
+      programmaticScroll = true;
+      originalScrollIntoView.apply(this, args);
+      setTimeout(() => { programmaticScroll = false; }, 800);
+    };
+
+    function indexByGeometry() {
+      const cards = getCards();
+      let best = 0, bestDist = Infinity;
+      cards.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top - 80);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (programmaticScroll) return;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        currentIndex = indexByGeometry();
+        syncJumpInput();
+      }, 150);
+    }, { passive: true });
+
+    jumpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = jumpInput.value.trim();
+      if (raw === "") return;
+      const id = Number(raw);
+      if (!Number.isFinite(id)) return;
+      const clampedId = Math.max(minCardId, Math.min(maxCardId, Math.trunc(id)));
+      const cards = getCards();
+      const targetIndex = cards.findIndex((el) => Number(el.dataset.cardId) === clampedId);
+      if (targetIndex >= 0) {
+        goTo(targetIndex);
+      }
+      jumpInput.blur();
+    });
+
+    jumpInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        jumpInput.blur();
+        syncJumpInput();
+      }
+    });
+  </script>
+</body>
+</html>
